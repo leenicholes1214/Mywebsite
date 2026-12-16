@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="darkroom" data-stock="gold200" data-camera="mju2">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicholes Lee — Analog Film Viewfinder, Lab &amp; Creator</title>
+  <meta name="description" content="Interactive analog film demonstrator, camera × film pairing lab, emulsion field guide, and in-browser 35mm &amp; Kodak Ektar H35N half-frame creator by Nicholes Lee." />
+  <meta name="theme-color" content="#11100e" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Editorial & Technical Camera Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Analog Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Camera Deck / Navigation -->
+  <header class="camera-deck" id="top-deck">
+    <div class="deck-inner">
+      <a href="#demonstrator" class="brand-engraving" id="brand-home" aria-label="Nicholes Lee Analog Film Lab Home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-bracket"></span>
+          <span class="mark-dot"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NICHOLES LEE</span>
+          <span class="brand-sub" data-i18n="brand.sub">ANALOG FILM VIEWFINDER &amp; LAB</span>
+        </span>
+      </a>
+
+      <nav class="deck-nav" aria-label="Primary Navigation">
+        <a href="#demonstrator" class="nav-link active" data-i18n="nav.demo">Viewfinder Lab</a>
+        <a href="#compare" class="nav-link" data-i18n="nav.compare">A/B Compare</a>
+        <a href="#film-guide" class="nav-link" data-i18n="nav.guide">Film Guide</a>
+        <a href="#studio" class="nav-link" data-i18n="nav.studio">Create Analog</a>
+        <a href="#contact-sheet" class="nav-link" data-i18n="nav.contact">Sample Roll</a>
+      </nav>
+
+      <div class="deck-controls">
+        <!-- Shutter Audio Toggle -->
+        <button
+          type="button"
+          id="sound-toggle"
+          class="deck-btn icon-btn"
+          aria-pressed="true"
+          title="Toggle mechanical shutter sound"
+        >
+          <svg class="icon-svg sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-svg sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="sr-only" data-i18n="controls.sound">Shutter Sound</span>
+        </button>
+
+        <!-- Darkroom / Light-Table Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="deck-btn theme-btn"
+          aria-pressed="false"
+        >
+          <span class="theme-indicator" aria-hidden="true"></span>
+          <span class="theme-label" id="theme-label" data-i18n="controls.darkroom">Darkroom</span>
+        </button>
+
+        <!-- Language Switcher (繁體中文 / EN) -->
+        <button
+          type="button"
+          id="lang-toggle"
+          class="deck-btn lang-btn"
+          aria-label="Switch Language"
+        >
+          <span class="lang-opt" data-lang="zh">繁</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 1: CAMERA × FILM OPTICAL VIEWFINDER DEMONSTRATOR
+         ==================================================================== -->
+    <section class="viewfinder-section" id="demonstrator" aria-label="Interactive Camera and Film Demonstrator">
+      <div class="container">
+        <div class="hero-intro">
+          <div class="hero-title-group">
+            <p class="eyebrow mono" data-i18n="hero.eyebrow">4 CAMERAS × 6 FILM STOCKS · INTERACTIVE DEMONSTRATOR</p>
+            <h1 class="hero-headline" data-i18n="hero.headline">Match a Camera to a Roll of Film</h1>
+          </div>
+          <div class="hero-right-col">
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Load four iconic 35mm and half-frame cameras with six classic emulsions to see how optics and chemistry interact—then create and download your own analog print below.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#studio" class="cta-brass mono" data-i18n="hero.ctaStudio">Create Your Own Analog ↓</a>
+              <a href="#film-guide" class="cta-ghost mono" data-i18n="hero.ctaGuide">Explore Film Features</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Camera Body & Viewfinder Housing -->
+        <div class="camera-body-shell">
+          <!-- Top Chassis Engraving Bar -->
+          <div class="chassis-strip mono">
+            <div class="chassis-left">
+              <span class="led-dot active" aria-hidden="true"></span>
+              <span id="vf-camera-badge">OLYMPUS MJU II</span>
+              <span class="divider">·</span>
+              <span id="vf-format-badge">35MM FULL-FRAME</span>
+            </div>
+            <div class="chassis-center">
+              <span id="vf-lens-badge">35MM f/2.8 PRIME · AUTOFOCUS</span>
+            </div>
+            <div class="chassis-right">
+              <button type="button" id="hud-toggle" class="chassis-toggle" aria-pressed="true" data-i18n="vf.hudOn">
+                HUD: ON
+              </button>
+              <span class="divider">·</span>
+              <span class="frame-counter-pill" aria-live="polite">
+                <span class="counter-label">EXP</span>
+                <span id="vf-frame-counter">01 / 36</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Dual Bay Loader Bar: Pick Camera Body & Film Canister -->
+          <div class="loader-bay">
+            <div class="loader-group">
+              <span class="loader-label mono" data-i18n="demo.cameraLabel">01 · LOAD CAMERA BODY</span>
+              <div class="camera-selector" id="camera-selector" role="radiogroup" aria-label="Select Camera Body">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+            <div class="loader-group">
+              <span class="loader-label mono" data-i18n="demo.filmLabel">02 · LOAD FILM ROLL</span>
+              <div class="stock-pills" id="stock-pills" role="radiogroup" aria-label="Select Film Emulsion">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Optical Glass Viewport -->
+          <div class="viewfinder-viewport" id="vf-viewport" tabindex="0" role="region" aria-label="Optical Viewfinder Preview">
+            <!-- Real Canvas Rendered Analog Preview -->
+            <div class="vf-stage" id="vf-stage">
+              <canvas id="vf-canvas" class="vf-canvas" aria-label="Rendered analog photograph preview"></canvas>
+            </div>
+
+            <!-- Focal-Plane Shutter Curtain Wipe -->
+            <div class="shutter-curtain" id="shutter-curtain" aria-hidden="true"></div>
+
+            <!-- Rangefinder / Compact Bright-Line HUD -->
+            <div class="vf-hud" id="vf-hud" aria-hidden="true">
+              <div class="framelines" id="vf-framelines">
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+                <span class="parallax-mark p-tl"></span>
+                <span class="parallax-mark p-tr"></span>
+                <span class="half-frame-guide"></span>
+              </div>
+
+              <!-- Split-Image Rangefinder Reticle -->
+              <div class="rangefinder-reticle" id="vf-reticle">
+                <div class="reticle-ring">
+                  <span class="split-prism-top"></span>
+                  <span class="split-prism-bottom"></span>
+                </div>
+                <span class="crosshair-h"></span>
+                <span class="crosshair-v"></span>
+              </div>
+
+              <!-- Top Optical Overlay -->
+              <div class="vf-overlay-top mono">
+                <span id="vf-overlay-stock">KODAK GOLD 200 · DX 200</span>
+                <span id="vf-overlay-location">WAN CHAI, HONG KONG</span>
+              </div>
+
+              <!-- Bottom Illuminated Amber LED Bar -->
+              <div class="vf-led-bar mono">
+                <div class="led-group">
+                  <span class="led-readout" id="vf-aperture">f/2.8</span>
+                  <span class="led-readout" id="vf-shutter">1/60</span>
+                  <span class="led-readout dim" id="vf-iso">ISO 200</span>
+                </div>
+                <div class="exposure-meter" id="vf-meter" aria-label="Exposure Meter">
+                  <span class="meter-sign">−</span>
+                  <span class="meter-tick" data-ev="-2"></span>
+                  <span class="meter-tick" data-ev="-1"></span>
+                  <span class="meter-tick center" data-ev="0"></span>
+                  <span class="meter-tick" data-ev="1"></span>
+                  <span class="meter-tick" data-ev="2"></span>
+                  <span class="meter-sign">+</span>
+                  <span class="meter-ev-val" id="vf-ev">0.0 EV</span>
+                </div>
+                <div class="led-group right">
+                  <span class="led-focus-lock" id="vf-focus-mode">● AF</span>
+                  <span class="led-frame-num" id="vf-led-counter">01</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mechanical Transport Deck -->
+          <div class="camera-control-bar">
+            <div class="transport-controls">
+              <button type="button" id="btn-prev-frame" class="mech-btn" aria-label="Previous Scene" title="Previous Scene (←)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <button type="button" id="btn-shutter" class="shutter-release" aria-label="Release shutter and advance sample scene">
+                <span class="shutter-collar">
+                  <span class="shutter-plunger"></span>
+                </span>
+                <span class="shutter-label">
+                  <span class="shutter-title" data-i18n="vf.shutter">Shutter / Next Scene</span>
+                  <span class="shutter-hint mono">SPACE</span>
+                </span>
+              </button>
+
+              <button type="button" id="btn-next-frame" class="mech-btn" aria-label="Next Scene" title="Next Scene (→)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+
+              <button type="button" id="btn-open-loupe" class="inspect-btn" title="Open Optical Loupe (L)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span data-i18n="vf.loupe">2.2× Loupe</span>
+              </button>
+            </div>
+
+            <div class="scene-dots-wrap">
+              <span class="scene-dots-label mono" data-i18n="demo.sampleScene">SAMPLE SCENE</span>
+              <div class="scene-pills" id="scene-pills">
+                <!-- Populated dynamically -->
+              </div>
+              <button type="button" id="btn-send-to-studio" class="studio-shortcut-btn mono" data-i18n="demo.useInStudio">
+                Use Pairing in Studio →
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Camera × Film Pairing Insight Strip -->
+          <div class="pairing-insight-strip" id="pairing-insight-strip">
+            <div class="pairing-main">
+              <div class="pairing-badges mono">
+                <span class="pairing-tag" id="pairing-combo-tag">OLYMPUS MJU II × KODAK GOLD 200</span>
+                <span class="pairing-trait" id="pairing-trait-badge">WARM GOLDEN AMBER · CRISP 35MM</span>
+              </div>
+              <h2 class="caption-title" id="vf-caption-title">Hennessy Road Blue Hour</h2>
+              <p class="pairing-explanation" id="pairing-explanation"></p>
+            </div>
+
+            <div class="pairing-specs mono">
+              <div class="meta-pair">
+                <span class="meta-k" data-i18n="pairing.optics">CAMERA SIGNATURE</span>
+                <span class="meta-v" id="pairing-camera-sig"></span>
+              </div>
+              <div class="meta-pair">
+                <span class="meta-k" data-i18n="pairing.chemistry">FILM SPECIALTY</span>
+                <span class="meta-v" id="pairing-film-sig"></span>
+              </div>
+              <div class="meta-pair">
+                <span class="meta-k" data-i18n="pairing.bestLight">IDEAL LIGHT</span>
+                <span class="meta-v" id="pairing-light-sig"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: A/B SPLIT-COMPARE SLIDER
+         ==================================================================== -->
+    <section class="compare-section" id="compare" aria-label="Side-by-Side Film Emulsion Comparison">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow mono" data-i18n="compare.eyebrow">SIDE-BY-SIDE EMULSION TEST</p>
+            <h2 class="section-title" data-i18n="compare.title">A/B Film Stock Split Compare</h2>
+          </div>
+          <p class="section-desc" data-i18n="compare.desc">
+            Drag the brass rangefinder divider across the exact same scene to compare shadow tint, highlight warmth, crimson halation, and grain structure between any two stocks.
+          </p>
+        </div>
+
+        <div class="compare-toolbar">
+          <div class="compare-picker">
+            <label for="compare-select-a" class="mono" data-i18n="compare.sideA">SIDE A (LEFT)</label>
+            <select id="compare-select-a" class="analog-select mono"></select>
+          </div>
+
+          <div class="compare-picker">
+            <label for="compare-select-scene" class="mono" data-i18n="compare.scene">TEST SCENE</label>
+            <select id="compare-select-scene" class="analog-select mono"></select>
+          </div>
+
+          <div class="compare-picker">
+            <label for="compare-select-b" class="mono" data-i18n="compare.sideB">SIDE B (RIGHT)</label>
+            <select id="compare-select-b" class="analog-select mono"></select>
+          </div>
+        </div>
+
+        <div class="compare-stage-shell">
+          <div class="compare-viewport" id="compare-viewport">
+            <canvas id="compare-canvas-b" class="compare-canvas" aria-label="Right comparison film stock"></canvas>
+            <div class="compare-clip-a" id="compare-clip-a">
+              <canvas id="compare-canvas-a" class="compare-canvas" aria-label="Left comparison film stock"></canvas>
+            </div>
+
+            <span class="compare-pill left mono" id="compare-pill-a">RAW</span>
+            <span class="compare-pill right mono" id="compare-pill-b">CINESTILL 800T</span>
+
+            <div class="compare-divider" id="compare-divider" role="slider" tabindex="0" aria-label="Drag to compare Film A and Film B" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <span class="compare-handle" aria-hidden="true">⇄</span>
+            </div>
+          </div>
+
+          <div class="compare-notes-bar" id="compare-notes-bar">
+            <div class="compare-note-col">
+              <span class="mono compare-note-head" id="compare-head-a">RAW SCAN</span>
+              <p id="compare-desc-a"></p>
+            </div>
+            <div class="compare-note-col right">
+              <span class="mono compare-note-head" id="compare-head-b">CINESTILL 800T</span>
+              <p id="compare-desc-b"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: FILM EMULSION FIELD GUIDE (SPECIAL FEATURES OF EACH FILM)
+         ==================================================================== -->
+    <section class="guide-section" id="film-guide" aria-label="Film Emulsion Field Guide">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow mono" data-i18n="guide.eyebrow">EMULSION ENCYCLOPEDIA · 06 STOCKS</p>
+            <h2 class="section-title" data-i18n="guide.title">Special Features of Each Film</h2>
+          </div>
+          <p class="section-desc" data-i18n="guide.desc">
+            Every film stock carries its own chemical personality—from remjet-removed red halation to 4th-layer emerald shadows. Explore each emulsion's color palette, grain, latitude, and best camera pairing.
+          </p>
+        </div>
+
+        <div class="film-guide-grid" id="film-guide-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- 4 Cameras Quick Optics Reference -->
+        <div class="cameras-ref-block">
+          <div class="cameras-ref-head">
+            <p class="eyebrow mono" data-i18n="cameras.eyebrow">OPTICAL CHARACTER · 04 BODIES</p>
+            <h3 class="subsection-title" data-i18n="cameras.title">How Each Camera Shapes the Frame</h3>
+          </div>
+          <div class="cameras-ref-grid" id="cameras-ref-grid">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: CREATE YOUR OWN ANALOG STUDIO
+         ==================================================================== -->
+    <section class="studio-section" id="studio" aria-label="Create Your Own Analog Studio">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow mono" data-i18n="studio.eyebrow">IN-BROWSER DARKROOM · 100% PRIVATE</p>
+            <h2 class="section-title" data-i18n="studio.title">Create Your Own Analog</h2>
+          </div>
+          <p class="section-desc" data-i18n="studio.desc">
+            Upload your own photo (or two photos to stitch a Kodak Ektar H35N half-frame diptych), choose any camera and film emulsion, and export a high-resolution JPEG. All rendering runs locally on your device.
+          </p>
+        </div>
+
+        <div class="studio-workbench">
+          <!-- Left: Controls Panel -->
+          <div class="studio-controls">
+            <!-- Step 1: Choose Camera -->
+            <div class="studio-block">
+              <div class="studio-block-head mono">
+                <span data-i18n="studio.step1">1 · CAMERA BODY</span>
+                <span id="studio-format-hint">35MM SINGLE</span>
+              </div>
+              <div class="studio-choice-grid" id="studio-camera-grid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Step 2: Choose Film -->
+            <div class="studio-block">
+              <div class="studio-block-head mono">
+                <span data-i18n="studio.step2">2 · FILM EMULSION</span>
+                <span id="studio-stock-hint">ISO 200</span>
+              </div>
+              <div class="studio-film-grid" id="studio-film-grid">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Step 3: Upload Photo(s) -->
+            <div class="studio-block">
+              <div class="studio-block-head mono">
+                <span data-i18n="studio.step3">3 · YOUR PHOTO(S)</span>
+                <button type="button" id="studio-use-sample" class="text-link-btn mono" data-i18n="studio.loadSample">Use Sample Roll</button>
+              </div>
+
+              <!-- Single Frame Uploader (Shown for 35mm cameras) -->
+              <div class="upload-area" id="upload-single-wrap">
+                <label class="dropzone" id="dropzone-single" for="file-input-single">
+                  <input type="file" id="file-input-single" accept="image/*" hidden />
+                  <span class="dropzone-icon" aria-hidden="true">＋</span>
+                  <span class="dropzone-title" id="dropzone-single-title" data-i18n="studio.uploadSingle">Click or drop a photo (JPEG / PNG / WebP)</span>
+                  <span class="dropzone-sub mono" data-i18n="studio.privacyNote">Processed 100% locally in your browser</span>
+                </label>
+              </div>
+
+              <!-- Dual Half-Frame Uploader (Shown for Kodak Ektar H35N) -->
+              <div class="upload-area dual" id="upload-dual-wrap" hidden>
+                <label class="dropzone compact" id="dropzone-left" for="file-input-left">
+                  <input type="file" id="file-input-left" accept="image/*" hidden />
+                  <span class="dropzone-tag mono">FRAME A · LEFT</span>
+                  <span class="dropzone-title" id="dropzone-left-title" data-i18n="studio.uploadLeft">Upload Left Half-Frame</span>
+                </label>
+                <label class="dropzone compact" id="dropzone-right" for="file-input-right">
+                  <input type="file" id="file-input-right" accept="image/*" hidden />
+                  <span class="dropzone-tag mono">FRAME B · RIGHT</span>
+                  <span class="dropzone-title" id="dropzone-right-title" data-i18n="studio.uploadRight">Upload Right Half-Frame</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Export Frame Style & Download -->
+            <div class="studio-block">
+              <div class="studio-block-head mono">
+                <span data-i18n="studio.step4">4 · EXPORT PRINT STYLE</span>
+              </div>
+              <div class="export-style-row">
+                <div class="layout-switch full-width" role="radiogroup" aria-label="Export border style">
+                  <button type="button" class="layout-btn active" id="export-borderless" data-border="borderless" data-i18n="studio.borderless">Borderless Print</button>
+                  <button type="button" class="layout-btn" id="export-filmstrip" data-border="filmstrip" data-i18n="studio.filmFrame">35mm Film Frame</button>
+                </div>
+
+                <label class="date-stamp-toggle mono" for="studio-date-stamp">
+                  <input type="checkbox" id="studio-date-stamp" />
+                  <span data-i18n="studio.dateStamp">Quartz Date Stamp ('26 12 16)</span>
+                </label>
+              </div>
+
+              <button type="button" id="studio-download-btn" class="download-analog-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="studio.download">Download High-Res Analog JPEG</span>
+              </button>
+              <p class="studio-status mono" id="studio-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Right: Live Darkroom Output Preview -->
+          <div class="studio-preview-pane">
+            <div class="studio-preview-bar mono">
+              <span id="studio-preview-combo">OLYMPUS MJU II × KODAK GOLD 200</span>
+              <span id="studio-preview-res">1800 × 1200 PX</span>
+            </div>
+            <div class="studio-canvas-frame">
+              <canvas id="studio-canvas" class="studio-canvas" aria-label="Custom analog photo output preview"></canvas>
+            </div>
+            <p class="studio-recipe-note" id="studio-recipe-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: CURATED SAMPLE ROLL CONTACT SHEET (NICHOLES LEE)
+         ==================================================================== -->
+    <section class="contact-section" id="contact-sheet" aria-label="Curated Sample Roll Contact Sheet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow mono" data-i18n="contact.eyebrow">CURATED SAMPLE ROLL · NICHOLES LEE</p>
+            <h2 class="section-title" data-i18n="contact.title">35mm &amp; Half-Frame Contact Sheet</h2>
+          </div>
+          <p class="section-desc" data-i18n="contact.desc">
+            Browse the curated Hong Kong and road-trip sample roll powering this lab. Click any frame to load it into the Viewfinder, inspect grain under the 2.2× loupe, or mark selects in red grease pencil.
+          </p>
+        </div>
+
+        <div class="contact-toolbar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter frames">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">All Frames</button>
+            <button type="button" class="filter-tab" data-filter="full" role="tab" aria-selected="false" data-i18n="filter.full">35mm Full-Frame</button>
+            <button type="button" class="filter-tab" data-filter="half" role="tab" aria-selected="false" data-i18n="filter.half">Half-Frame (H35N)</button>
+            <button type="button" class="filter-tab" data-filter="hk" role="tab" aria-selected="false" data-i18n="filter.hk">Hong Kong</button>
+            <button type="button" class="filter-tab" data-filter="travel" role="tab" aria-selected="false" data-i18n="filter.travel">Night &amp; Road</button>
+          </div>
+
+          <div class="view-mode-group">
+            <span class="selects-counter mono" id="selects-counter">
+              <span class="grease-dot"></span>
+              <span id="selects-count-text">2 Selects</span>
+            </span>
+            <div class="layout-switch" role="group" aria-label="Contact Sheet Layout">
+              <button type="button" class="layout-btn active" id="mode-strip" data-layout="strip" data-i18n="layout.strip">Film Strip</button>
+              <button type="button" class="layout-btn" id="mode-grid" data-layout="grid" data-i18n="layout.grid">Light-Table Grid</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-table-surface" id="film-table-surface" data-layout="strip">
+          <div class="film-strip-wrapper" id="film-strip-wrapper">
+            <div class="sprocket-rail top-rail" aria-hidden="true">
+              <div class="rebate-row mono" id="rebate-top"></div>
+              <div class="sprocket-holes" id="sprockets-top"></div>
+            </div>
+
+            <div class="film-frames-track" id="film-frames-track">
+              <!-- Populated dynamically by app.js -->
+            </div>
+
+            <div class="sprocket-rail bottom-rail" aria-hidden="true">
+              <div class="sprocket-holes" id="sprockets-bottom"></div>
+              <div class="rebate-row mono" id="rebate-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Archival Colophon Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">NICHOLES LEE</p>
+        <p class="footer-note" data-i18n="footer.note">
+          Analog film demonstrator, emulsion field guide &amp; in-browser 35mm / half-frame creator. Crafted in Hong Kong for film lovers.
+        </p>
+      </div>
+      <div class="footer-shortcuts mono">
+        <span class="shortcut-heading" data-i18n="footer.shortcuts">KEYBOARD</span>
+        <div class="shortcut-list">
+          <span><kbd>Space</kbd> <span data-i18n="keys.shutter">Shutter</span></span>
+          <span><kbd>←</kbd><kbd>→</kbd> <span data-i18n="keys.advance">Next Scene</span></span>
+          <span><kbd>L</kbd> <span data-i18n="keys.loupe">Loupe</span></span>
+          <span><kbd>T</kbd> <span data-i18n="keys.theme">Light Table</span></span>
+        </div>
+      </div>
+      <div class="footer-links mono">
+        <a href="https://github.com/leenicholes1214/Mywebsite" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="#demonstrator" data-i18n="footer.backTop">BACK TO VIEWFINDER ↑</a>
+        <span class="copyright">© 2026 NICHOLES LEE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OPTICAL LOUPE LIGHTBOX MODAL -->
+  <div class="loupe-modal" id="loupe-modal" role="dialog" aria-modal="true" aria-labelledby="loupe-title" hidden>
+    <div class="loupe-backdrop" id="loupe-backdrop"></div>
+    <div class="loupe-dialog">
+      <div class="loupe-topbar mono">
+        <div class="loupe-topbar-left">
+          <span id="loupe-frame-code">FRAME 01A</span>
+          <span class="divider">·</span>
+          <span id="loupe-format-label">35MM FULL-FRAME</span>
+          <span class="divider">·</span>
+          <span id="loupe-active-stock">KODAK GOLD 200</span>
+        </div>
+        <div class="loupe-topbar-actions">
+          <button type="button" id="loupe-magnifier-toggle" class="loupe-action-btn active" aria-pressed="true">
+            <span class="loupe-dot"></span>
+            <span data-i18n="loupe.magnifier">2.2× Loupe</span>
+          </button>
+          <button type="button" id="loupe-select-toggle" class="loupe-action-btn" aria-pressed="false">
+            <span class="grease-ring"></span>
+            <span data-i18n="loupe.select">Mark Select</span>
+          </button>
+          <button type="button" id="loupe-close" class="loupe-close-btn" aria-label="Close Lightbox">✕</button>
+        </div>
+      </div>
+
+      <div class="loupe-body">
+        <div class="loupe-stage-wrap">
+          <button type="button" class="loupe-nav prev" id="loupe-prev" aria-label="Previous Frame">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="loupe-stage" id="loupe-stage">
+            <canvas id="loupe-canvas" class="loupe-canvas" aria-label="High-resolution analog film inspection"></canvas>
+            <div class="loupe-lens" id="loupe-lens" aria-hidden="true">
+              <span class="lens-crosshair-h"></span>
+              <span class="lens-crosshair-v"></span>
+              <span class="lens-mag-tag mono">2.2×</span>
+            </div>
+          </div>
+
+          <button type="button" class="loupe-nav next" id="loupe-next" aria-label="Next Frame">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <p class="loupe-hint mono" id="loupe-hint" data-i18n="loupe.hint">
+            Move cursor over print to inspect grain &amp; halation with 2.2× optical loupe
+          </p>
+        </div>
+
+        <aside class="loupe-sidebar">
+          <p class="eyebrow mono" id="loupe-location-eyebrow">WAN CHAI, HONG KONG</p>
+          <h3 class="loupe-title" id="loupe-title">Hennessy Road Blue Hour</h3>
+          <p class="loupe-story" id="loupe-story"></p>
+
+          <div class="loupe-exif-grid mono" id="loupe-exif-grid"></div>
+
+          <div class="loupe-sidebar-actions">
+            <button type="button" id="loupe-load-vf" class="primary-mech-btn" data-i18n="loupe.loadVf">
+              Load into Viewfinder Lab
+            </button>
+            <button type="button" id="loupe-load-studio" class="secondary-mech-btn" data-i18n="loupe.loadStudio">
+              Open in Analog Studio
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
